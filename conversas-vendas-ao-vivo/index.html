@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conversas Matadoras no Tinder - Como Criar Conexão Real">
+    <title>Conversas Matadoras no Tinder - Página de Vendas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #0D0A0E 0%, #1a0f1f 50%, #0D0A0E 100%);
+            color: #F5EDE0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 83, 106, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-tag {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: #D4536A;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            color: #FFFFFF;
+            word-spacing: 100vw;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-style: italic;
+            color: #E8B87A;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            margin: 0 auto 40px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 48px;
+            background: linear-gradient(135deg, #D4536A 0%, #B83456 100%);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 83, 106, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(212, 83, 106, 0.4);
+        }
+
+        /* SEÇÃO DE PROBLEMA */
+        .problem-section {
+            padding: 80px 0;
+            background: rgba(20, 14, 22, 0.4);
+            margin: 60px 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 44px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #FFFFFF;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .problem-card {
+            background: rgba(13, 10, 14, 0.8);
+            border: 1px solid rgba(232, 184, 122, 0.15);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .problem-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .problem-card h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #E8B87A;
+        }
+
+        .problem-card p {
+            font-size: 15px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* SEÇÃO DE SOLUÇÃO */
+        .solution-section {
+            padding: 80px 0;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, rgba(232, 184, 122, 0.08) 0%, rgba(212, 83, 106, 0.08) 100%);
+            border: 1px solid rgba(232, 184, 122, 0.2);
+            padding: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .solution-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: #E8B87A;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .solution-card h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #FFFFFF;
+        }
+
+        .solution-card p {
+            font-size: 15px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* SEÇÃO DE PREÇO */
+        .pricing-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .pricing-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: linear-gradient(135deg, rgba(212, 83, 106, 0.15) 0%, rgba(232, 184, 122, 0.1) 100%);
+            border: 2px solid rgba(212, 83, 106, 0.3);
+            padding: 50px 40px;
+            border-radius: 12px;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: #D4536A;
+            color: #FFFFFF;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .price-original {
+            font-size: 28px;
+            color: #9E8A7A;
+            text-decoration: line-through;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .price-current {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 900;
+            color: #D4536A;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .price-label {
+            font-size: 14px;
+            color: #E8B87A;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        /* URGÊNCIA */
+        .urgency-section {
+            background: linear-gradient(135deg, rgba(212, 83, 106, 0.1) 0%, rgba(232, 184, 122, 0.08) 100%);
+            padding: 40px;
+            border-left: 4px solid #D4536A;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        .urgency-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #D4536A;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .urgency-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #F5EDE0;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .countdown {
+            display: inline-block;
+            background: #D4536A;
+            color: #FFFFFF;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* BENEFÍCIOS */
+        .benefits-section {
+            padding: 80px 0;
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: rgba(20, 14, 22, 0.6);
+            border-left: 3px solid #E8B87A;
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            transform: translateX(5px);
+        }
+
+        .benefit-icon {
+            font-size: 32px;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .benefit-text h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+
+        .benefit-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* PROVA SOCIAL */
+        .social-proof-section {
+            padding: 80px 0;
+            background: rgba(20, 14, 22, 0.4);
+            margin: 60px 0;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial {
+            background: rgba(13, 10, 14, 0.8);
+            border: 1px solid rgba(232, 184, 122, 0.15);
+            padding: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial:hover {
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: #E8B87A;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #E8B87A;
+            font-size: 14px;
+        }
+
+        /* CTA FINAL */
+        .final-cta-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .final-message {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: #FFFFFF;
+            line-height: 1.4;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .cta-button-secondary {
+            padding: 18px 50px;
+            background: transparent;
+            border: 2px solid #E8B87A;
+            color: #E8B87A;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button-secondary:hover {
+            background: #E8B87A;
+            color: #0D0A0E;
+        }
+
+        .guarantee-text {
+            margin-top: 30px;
+            opacity: 0.8;
+            font-size: 14px;
+            display: block;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(232, 184, 122, 0.1);
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        footer a {
+            color: #E8B87A;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        footer a:hover {
+            opacity: 0.7;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-subtitle {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .price-current {
+                font-size: 48px;
+            }
+
+            .final-message {
+                font-size: 28px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .cta-button {
+                width: 100%;
+            }
+
+            .cta-button-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">Transforme Suas Conversas no Tinder</span>
+                <h1>Conversas Matadoras no Tinder</h1>
+                <div class="hero-subtitle">Como Criar Conexão Real (e não ser só mais um match esquecido)</div>
+                <p class="hero-description">
+                    O método comprovado que transforma conversas superficiais em relacionamentos genuínos. Descubra as técnicas que fazem ele se interessar de verdade.
+                </p>
+                <a href="https://pay.hotmart.com/B105388407R?checkoutMode=10" class="cta-button" style="text-decoration: none;">QUERO TRANSFORMAR MINHAS CONVERSAS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE PROBLEMA -->
+    <section class="problem-section">
+        <div class="container">
+            <h2 class="section-title">O Problema que Você Enfrenta</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <span class="problem-icon">💔</span>
+                    <h3>Conversas Superficiais</h3>
+                    <p>Mensagens genéricas que levam a lugar nenhum. Ele responde, mas sem real interesse.</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">⏰</span>
+                    <h3>Matches que Desaparecem</h3>
+                    <p>Conversas que morrem depois de 2-3 mensagens. Você fica invisível na lista dele.</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">😔</span>
+                    <h3>Sem Conexão Real</h3>
+                    <p>Você não consegue criar aquela química que faz ele querer sair com você.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE SOLUÇÃO -->
+    <section class="solution-section">
+        <div class="container">
+            <h2 class="section-title">A Solução: Os 3 Pilares</h2>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <span class="solution-number">01</span>
+                    <h3>Curiosidade</h3>
+                    <p>Fazer perguntas que revelam personalidade e criam espaço para histórias reais. Ele quer contar mais.</p>
+                </div>
+                <div class="solution-card">
+                    <span class="solution-number">02</span>
+                    <h3>Emoção</h3>
+                    <p>Compartilhar sentimentos e criar momentos de vulnerabilidade que geram conexão genuína.</p>
+                </div>
+                <div class="solution-card">
+                    <span class="solution-number">03</span>
+                    <h3>Provocação</h3>
+                    <p>Um toque de humor, desafio ou leveza que mantém a conversa dinâmica e interessante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE PREÇO -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Investimento em Você Mesma</h2>
+            
+            <div class="pricing-container">
+                <span class="discount-badge">🎉 OFERTA ESPECIAL DE LANÇAMENTO</span>
+                <span class="price-original">R$ 97,00</span>
+                <span class="price-current">R$ 37,90</span>
+                <span class="price-label">Apenas hoje com 61% de desconto</span>
+                
+                <div class="urgency-section">
+                    <span class="urgency-title">⚠️ ATENÇÃO: Oferta por Tempo Limitado</span>
+                    <span class="urgency-text">
+                        Esta promoção é válida apenas para os próximos <strong>24 horas</strong>. Após esse período, o preço volta para R$ 97,00. Aproveite agora!
+                    </span>
+                    <span class="countdown">⏱️ Oferta expira em 24 horas</span>
+                </div>
+
+                <a href="https://pay.hotmart.com/B105388407R?checkoutMode=10" class="cta-button" style="margin-top: 30px; width: 100%; text-decoration: none; display: inline-block;">GARANTIR MEU ACESSO AGORA</a>
+            </div>
+
+            <span class="guarantee-text">
+                ✅ Acesso imediato após o pagamento | ✅ Garantia de 7 dias | ✅ Suporte por email
+            </span>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE BENEFÍCIOS -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title">O Que Você Vai Receber</h2>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <span class="benefit-icon">📚</span>
+                    <div class="benefit-text">
+                        <h4>6 Módulos Práticos</h4>
+                        <p>Aberturas que prendem, provocação leve, criação de conexão real e muito mais.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">💬</span>
+                    <div class="benefit-text">
+                        <h4>Exemplos Reais de Conversas</h4>
+                        <p>Veja exatamente o que falar em cada situação, com chat bubbles de conversas reais.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">🎯</span>
+                    <div class="benefit-text">
+                        <h4>Técnicas Comprovadas</h4>
+                        <p>Estratégias baseadas em psicologia e que funcionam de verdade.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">🚀</span>
+                    <div class="benefit-text">
+                        <h4>Resultados Rápidos</h4>
+                        <p>Comece a aplicar hoje e veja a diferença na próxima conversa.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">✨</span>
+                    <div class="benefit-text">
+                        <h4>Confiança Garantida</h4>
+                        <p>Saiba exatamente o que fazer em cada momento da conversa.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">💝</span>
+                    <div class="benefit-text">
+                        <h4>Acesso Vitalício</h4>
+                        <p>Uma vez comprado, é seu para sempre. Sem renovações ou taxas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROVA SOCIAL -->
+    <section class="social-proof-section">
+        <div class="container">
+            <h2 class="section-title">O Que Dizem Sobre Nós</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                    <div class="testimonial-text">
+                        "Mudou completamente a forma como converso no Tinder. Ele agora quer sair comigo!"
+                    </div>
+                    <div class="testimonial-author">— Marina S.</div>
+                </div>
+                <div class="testimonial">
+                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                    <div class="testimonial-text">
+                        "As técnicas são simples mas funcionam. Já marquei 3 encontros em uma semana!"
+                    </div>
+                    <div class="testimonial-author">— Juliana P.</div>
+                </div>
+                <div class="testimonial">
+                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                    <div class="testimonial-text">
+                        "Finalmente entendi o que estava fazendo errado. Recomendo para todas as amigas!"
+                    </div>
+                    <div class="testimonial-author">— Camila R.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final-cta-section">
+        <div class="container">
+            <div class="final-message">
+                Não é sobre ser perfeita.<br>É sobre ser autêntica, inteligente e estratégica.
+            </div>
+            <div class="cta-buttons">
+                <a href="https://pay.hotmart.com/B105388407R?checkoutMode=10" class="cta-button" style="text-decoration: none;">QUERO MEU ACESSO AGORA - R$ 37,90</a>
+            </div>
+            <span class="guarantee-text">
+                Garantia de 7 dias de reembolso. Sem perguntas. Sem risco.
+            </span>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Conversas Matadoras. Todos os direitos reservados.</p>
+            <p>
+                <a href="#">Política de Privacidade</a> | 
+                <a href="#">Termos de Uso</a> | 
+                <a href="#">Contato</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToPrice() {
+            document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function goToCheckout() {
+            // Substitua pela URL de checkout da Hotmart
+            window.location.href = 'https://hotmart.com/seu-link-aqui';
+        }
+
+        // Animação de scroll suave para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

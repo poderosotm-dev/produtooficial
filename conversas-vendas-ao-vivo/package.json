@@ -1,0 +1,30 @@
+{
+  "name": "conversas-matadoras-vendas",
+  "version": "1.0.0",
+  "description": "Página de vendas profissional para Conversas Matadoras no Tinder com estratégias de PNL",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "landing-page",
+    "sales-page",
+    "tinder",
+    "pnl",
+    "conversao",
+    "html5",
+    "css3",
+    "javascript"
+  ],
+  "author": "Conversas Matadoras",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seu-usuario/conversas-matadoras-vendas.git"
+  },
+  "homepage": "https://github.com/seu-usuario/conversas-matadoras-vendas",
+  "bugs": {
+    "url": "https://github.com/seu-usuario/conversas-matadoras-vendas/issues"
+  }
+}
